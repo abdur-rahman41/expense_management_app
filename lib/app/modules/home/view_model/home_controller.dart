@@ -1,18 +1,24 @@
+import 'package:expense_management_app/app/data/service/preference_service.dart';
 import 'package:expense_management_app/app/modules/add_income_expense/view_model/add_icome_expense_controller.dart';
 import 'package:expense_management_app/app/modules/add_income_expense/views/add_income_expense_view.dart';
 import 'package:expense_management_app/app/modules/home/views/home_view.dart';
 import 'package:expense_management_app/app/modules/login/views/login_view.dart';
 import 'package:expense_management_app/app/modules/overview/view_model/overview_controller.dart';
 import 'package:expense_management_app/app/modules/overview/views/overview_view.dart';
+import 'package:expense_management_app/app/modules/remainders/view_model/remainders_controller.dart';
+import 'package:expense_management_app/app/modules/remainders/views/Remainders_view.dart';
+import 'package:expense_management_app/app/modules/remainders/views/remainders_view.dart' hide RemaindersView;
 import 'package:expense_management_app/app/modules/savings/view_model/savings_controller.dart';
 import 'package:expense_management_app/app/modules/savings/views/savings_view.dart';
+import 'package:expense_management_app/app/modules/settings/view_model/settings_controller.dart';
+import 'package:expense_management_app/app/modules/settings/views/settings_view.dart';
 import 'package:expense_management_app/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import '../../notifications/views/notifications_view.dart';
-import '../../settings/views/settings_view.dart';
+
 
 class HomeController extends GetxController{
 
@@ -21,12 +27,17 @@ class HomeController extends GetxController{
 
 
 
-  void onInit() {
+  Future<void> onInit()  async {
     super.onInit();
-    Get.put(OverviewController());
-    Get.put(OverviewController());
-    Get.put(AddIncomeExpenseController());
-    Get.put(SavingsController());
+
+    Get.lazyPut(()=>OverviewController());
+    Get.lazyPut(() => SavingsController());
+    Get.put(RemaindersController());
+    Get.lazyPut(()=>SettingsController());
+    // Get.put(OverviewController());
+    // Get.put(AddIncomeExpenseController());
+    // Get.put(SavingsController());
+
   }
 
   PersistentTabController tabController = PersistentTabController(initialIndex: 0);
@@ -38,8 +49,9 @@ class HomeController extends GetxController{
       SavingsView(),
       AddIncomeExpenseView(),
 
-      NotificationsView(),
+      RemaindersView(),
       SettingsView()
+     // RemaindersView()
     ];
   }
   List<PersistentBottomNavBarItem> navBarsItems() {
@@ -57,17 +69,32 @@ class HomeController extends GetxController{
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
-        onPressed: (index){
+        onPressed: (index) async {
             print("Selected Index ${tabController.index}");
           if(tabController.index ==  0)
             {
-              Get.toNamed(Routes.ADD_INCOME_EXPENSE);
+              var result = await Get.toNamed(Routes.ADD_INCOME_EXPENSE);
+              print("result : ${result}");
+              if(result == 'back')
+                {
+                  Get.find<OverviewController>().fetchEntries();
+                  Get.find<OverviewController>().fetchTotalSalaryExpense();
+                }
+
             }
             else if( tabController.index == 1)
               {
-                Get.toNamed(Routes.ADD_GOAL);
+                var result = await Get.toNamed(Routes.ADD_GOAL);
+                print("result : ${result}");
+                if(result == 'back')
+                {
+                  Get.find<SavingsController>().fetchGoal();
+                  Get.find<SavingsController>().fetchMonthlyGoal();
+                }
+
+
               }
-            else if (tabController.index == 4)
+            else if (tabController.index == 3)
               {
                 Get.toNamed(Routes.SET_REMAINDERS);
               }

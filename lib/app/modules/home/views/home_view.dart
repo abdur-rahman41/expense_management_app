@@ -6,7 +6,7 @@ import 'package:expense_management_app/app/modules/login/views/login_view.dart';
 import 'package:expense_management_app/app/modules/notifications/views/notifications_view.dart';
 import 'package:expense_management_app/app/modules/overview/views/overview_view.dart';
 import 'package:expense_management_app/app/modules/savings/views/savings_view.dart';
-import 'package:expense_management_app/app/modules/settings/views/settings_view.dart';
+
 import 'package:expense_management_app/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';

@@ -14,7 +14,7 @@ class PreferenceManager {
 }
 
 class PrefKey {
-  static const userID = "";
+  // static const userID = "";
   static const token = "";
   static var LOGIN_VALUE = 'login-value';
   static var PASS = 'login-pass';

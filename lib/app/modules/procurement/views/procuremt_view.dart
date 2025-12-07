@@ -24,7 +24,7 @@ class ProcurementView extends GetView<ProcurementController>{
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16,vertical: 16),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
@@ -47,7 +47,7 @@ class ProcurementView extends GetView<ProcurementController>{
 
                     ),
 
-                    suffixIcon: SvgPicture.asset("assets/images/calendar.svg",),
+                    suffixIcon: SvgPicture.asset("assets/images/calendar.svg",height: 18,width: 18,),
                   ),
                   onTap: () async {
                     DateTime? pickedDate =  (await openCalendarBottomSheet())!;
@@ -75,7 +75,7 @@ class ProcurementView extends GetView<ProcurementController>{
               SizedBox(height: 16,),
               ListView.builder(
                 // padding: const EdgeInsets.all(12),
-                itemCount:5,
+                itemCount:2,
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (context, index) {
@@ -83,7 +83,58 @@ class ProcurementView extends GetView<ProcurementController>{
                   return ProcurementCard.purchaseOrderCard();
                 },
               ),
-              
+              SizedBox(height: 16,),
+              Text("Purchase Co-Ordinators",style: TextStyle(fontSize: 16,fontWeight: FontWeight.w600),),
+              SizedBox(height: 16,),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: Color(0xffF2F2F2)
+                  )
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(32),
+                      
+                      child: Image.asset("assets/images/person.png"),),),
+                    const SizedBox(width: 8,),
+                    Expanded(
+                      child: Container(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Abdur Rahman",style: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),),
+                            Text('Purchase Co-ordinator',style: TextStyle(fontSize: 12,fontWeight: FontWeight.w400,color: Color(0xff4C4C4C)),),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                              Text("PQ",style: TextStyle(fontSize: 12,fontWeight: FontWeight.w400,color: Color(0xff999999))),
+                              Text("Target",style: TextStyle(fontSize: 12,fontWeight: FontWeight.w400,color: Color(0xff999999))),
+                              Text("Performance",style: TextStyle(fontSize: 12,fontWeight: FontWeight.w400,color: Color(0xff999999))),
+                            ],),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("234/3114"),
+                                Text("৳234/৳3114"),
+                                Text("234/3114"),
+                              ],),
+
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      alignment: Alignment.centerRight,
+                      child: Icon(Icons.more_horiz),)
+
+                  ],
+                ),
+              )
         
               
             ],

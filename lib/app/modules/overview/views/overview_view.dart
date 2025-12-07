@@ -20,22 +20,17 @@ class OverviewView extends GetView<OverviewController>{
       // backgroundColor: Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: Colors.white,
+        elevation: 0,
         title: Container(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Overview',style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600),),
-              Container(
-                height: 55,
-                  width: 55,
-                  // color: Color(0xff204AEF),
-                  // decoration: BoxDecoration(
-                  //   // shape: BoxShape.circle
-                  //   borderRadius: BorderRadius.circular(25),
-                  //   color: Color(0xff204AEF),
-                  // ),
+              controller.user.imgUrl == null ? Container(child: CircularProgressIndicator(),):  Container(
+                height: 40,
+                  width: 40,
                   child:ClipRRect(
-                      borderRadius: BorderRadius.circular(25),
+                      borderRadius: BorderRadius.circular(20),
                     child: Image.network(controller.user.imgUrl??''),
                   )),
              // CircleAvatar(child:Image.network(controller.user.imgUrl??''))
@@ -62,8 +57,9 @@ class OverviewView extends GetView<OverviewController>{
                             GestureDetector(
                               onTap :(){
                                 controller.selectedTabIndex.value = 0;
+                                Get.toNamed(Routes.TOTAL_INCOME,arguments: [controller.totalSalary]);
                               },
-                              child: OverviewCart.overviewCart( color :controller.selectedTabIndex.value ==0 ? Color(0xff204AEF) : Colors.white,text: 'Total Salary',amount: '\$${controller.totalSalary.value}',isSelected: controller.selectedTabIndex.value == 0 ? true : false),
+                              child: OverviewCart.overviewCart( color :controller.selectedTabIndex.value ==0 ? Color(0xff204AEF) : Colors.white,text: 'Total Income',amount: '৳${controller.totalSalary.value}',isSelected: controller.selectedTabIndex.value == 0 ? true : false),
                             ),
                         ),
 
@@ -73,16 +69,17 @@ class OverviewView extends GetView<OverviewController>{
                             controller.selectedTabIndex.value=1;
                             Get.toNamed(Routes.TOTAL_EXPENSES);
                           },
-                          child: OverviewCart.overviewCart(color :controller.selectedTabIndex.value ==1 ? Color(0xff204AEF) : Colors.white,text: 'Total Expense',amount: '\$${controller.totalExpense.value}',isSelected: controller.selectedTabIndex.value == 1 ? true : false),
+                          child: OverviewCart.overviewCart(color :controller.selectedTabIndex.value ==1 ? Color(0xff204AEF) : Colors.white,text: 'Total Expense',amount: '৳${controller.totalExpense.value}',isSelected: controller.selectedTabIndex.value == 1 ? true : false),
                         ),
         
                         SizedBox(width: 16,),
                         GestureDetector(
                           onTap: (){
                             controller.selectedTabIndex.value=2;
-                            Get.toNamed(Routes.PROCUREMENT);
+                            Get.toNamed(Routes.TOTAL_BALANCE);
+                            // Get.toNamed(Routes.PROCUREMENT);
                           },
-                          child:  OverviewCart.overviewCart(color :controller.selectedTabIndex.value ==2 ? Color(0xff204AEF) : Colors.white,text: 'Monthly Salary',amount: '\$3382',isSelected: controller.selectedTabIndex.value == 2 ? true : false),
+                          child:  OverviewCart.overviewCart(color :controller.selectedTabIndex.value ==2 ? Color(0xff204AEF) : Colors.white,text: 'Total Balance',amount: '৳${controller.totalSalary.value-controller.totalExpense.value}',isSelected: controller.selectedTabIndex.value == 2 ? true : false),
                         )
         
                       ],
@@ -93,7 +90,7 @@ class OverviewView extends GetView<OverviewController>{
               // SizedBox(height: 12,),
               Container(
 
-                // padding: EdgeInsets.symmetric(horizontal: 20,vertical: 4),
+                padding: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
 
                 decoration: BoxDecoration(
                   color: Color(0xffFAFAFB),
@@ -102,35 +99,74 @@ class OverviewView extends GetView<OverviewController>{
                       topRight: Radius.circular(18),
                   )
                 ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20,vertical: 28),
+                child: Container(
+                   padding: EdgeInsets.symmetric(horizontal: 12,vertical: 28),
                   child: Column(
-        
+
                     children: [
-                      Obx(()=>Row(
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(child: GestureDetector(
-                            onTap: (){
-                              controller.selectedEntriesIndex.value=0;
-                            },
-                            child: OverviewCart.overviewIconCart(icon: Icons.add,bgColor: controller.selectedEntriesIndex.value == 0 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 0 ? Colors.white : Colors.black,text: 'Savings',selected: controller.selectedEntriesIndex.value == 0 ? true : false),)),
-                          SizedBox(width: 8,),
-                          Expanded(child: GestureDetector(
-                            onTap: (){
-                              controller.selectedEntriesIndex.value=1;
-                            },
-                            child: OverviewCart.overviewIconCart(icon : Icons.notifications,bgColor: controller.selectedEntriesIndex.value == 1 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 1 ? Colors.white : Colors.black,text: 'Remind',selected: controller.selectedEntriesIndex.value == 1 ? true : false),)),
-                          SizedBox(width: 8,),
-                          Expanded(child: GestureDetector(
-                            onTap: (){
-                              controller.selectedEntriesIndex.value=2;
-                            },
-                            child: OverviewCart.overviewIconCart(icon: Icons.account_balance_wallet,bgColor: controller.selectedEntriesIndex.value == 2 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 2 ? Colors.white : Colors.black,text: 'Budget',selected: controller.selectedEntriesIndex.value == 2 ? true : false),))
+                      Obx(()=>Container(
+                        height: 40,
+                        child: ListView(
+                            scrollDirection: Axis.horizontal,
+
+                          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=0;
+                                Get.put(SavingsController());
+                                Get.find<HomeController>().tabController.index=1;
+                                // Get.toNamed(Routes.SAVINGS);
+
+                              },
+                              child: OverviewCart.overviewIconCart(icon: Icons.add,bgColor: controller.selectedEntriesIndex.value == 0 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 0 ? Colors.white : Colors.black,text: 'Savings',selected: controller.selectedEntriesIndex.value == 2 ? true : false),),
+                            SizedBox(width: 8,),
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=1;
+                                Get.find<HomeController>().tabController.index=3;
+                                // Get.toNamed(Routes.REMAINDERS);
+                              },
+                              child: OverviewCart.overviewIconCart(icon : Icons.notifications,bgColor: controller.selectedEntriesIndex.value == 1 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 1 ? Colors.white : Colors.black,text: 'Remind',selected: controller.selectedEntriesIndex.value == 1 ? true : false),),
+                            SizedBox(width: 8,),
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=2;
+                                Get.toNamed(Routes.BUDGET);
+
+                              },
+                              child: OverviewCart.overviewIconCart(icon: Icons.account_balance_wallet,bgColor: controller.selectedEntriesIndex.value == 2 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 2 ? Colors.white : Colors.black,text: 'Budget',selected: controller.selectedEntriesIndex.value == 2 ? true : false),),
+                            SizedBox(width: 8,),
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=3;
+                                Get.toNamed(Routes.DEBT);
+
+                              },
+                              child: OverviewCart.overviewIconCart(icon: Icons.credit_card_rounded,bgColor: controller.selectedEntriesIndex.value == 3 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 3 ? Colors.white : Colors.black,text: 'Debt',selected: controller.selectedEntriesIndex.value == 3 ? true : false),),
+                            SizedBox(width: 8,),
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=4;
+                                Get.toNamed(Routes.INVESTMENT);
+
+                              },
+                              child: OverviewCart.overviewIconCart(icon: Icons.trending_up,bgColor: controller.selectedEntriesIndex.value == 4 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 4 ? Colors.white : Colors.black,text: 'Investment',selected: controller.selectedEntriesIndex.value == 4 ? true : false),),
+                            SizedBox(width: 8,),
+                            GestureDetector(
+                              onTap: (){
+                                controller.selectedEntriesIndex.value=5;
+                                 Get.toNamed(Routes.DONATION);
 
 
+                              },
+                              child: OverviewCart.overviewIconCart(icon: Icons.redeem,bgColor: controller.selectedEntriesIndex.value == 5 ? Color(0xff204AEF) : Colors.white,textColor: controller.selectedEntriesIndex.value == 5 ? Colors.white : Colors.black,text: 'Donation',selected: controller.selectedEntriesIndex.value == 5 ? true : false),),
 
-                        ],
+                        
+                        
+                        
+                          ],
+                        ),
                       ),),
 
                       SizedBox(height: 16,),
@@ -158,12 +194,33 @@ class OverviewView extends GetView<OverviewController>{
                                     borderRadius: BorderRadius.circular(6)
                                 ),
                                 height: 4,width: 16,),
-        
-        
+                              SizedBox(width: 8,),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: controller.selectedEntriesIndex == 3 ?  Color(0xff264DF0) : Color(0xFFEBEEF0),
+                                    borderRadius: BorderRadius.circular(6)
+                                ),
+                                height: 4,width: 16,),
+                              SizedBox(width: 8,),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: controller.selectedEntriesIndex == 4 ?  Color(0xff264DF0) : Color(0xFFEBEEF0),
+                                    borderRadius: BorderRadius.circular(6)
+                                ),
+                                height: 4,width: 16,),
+                              SizedBox(width: 8,),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: controller.selectedEntriesIndex == 5 ?  Color(0xff264DF0) : Color(0xFFEBEEF0),
+                                    borderRadius: BorderRadius.circular(6)
+                                ),
+                                height: 4,width: 16,),
+
+
                             ],
                           ),
                       ),
-        
+
                       SizedBox(height: 22,),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -180,28 +237,30 @@ class OverviewView extends GetView<OverviewController>{
                                   color: Color(0xffEBEDEF),
                                 ),
                                 borderRadius: BorderRadius.circular(6)
-        
+
                               ),
                               child: Icon(Icons.more_horiz_rounded),),
                           )
                         ],
                       ),
                       SizedBox(height: 16,),
+
+
                       Obx(()=>
-                        controller.totalExpenseList.isEmpty ? Container(child: Center(child: Text("No data found"),)) : ListView.builder(
+                        controller.transactionList.isEmpty ? Container(child: Center(child: Text("No data found"),)) : ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             padding: EdgeInsets.symmetric(vertical: 14),
-                            itemCount:controller.totalExpenseList.length,
+                            itemCount:controller.transactionList.length,
                             itemBuilder: (context, index) {
-                              var expenseItem = controller.totalExpenseList[index];
+                              var incomeItem = controller.transactionList[index];
 
-                              return OverviewCart.overviewEntryCart(title: expenseItem.expenseTitle,date: expenseItem.selectedDate);
+                              return OverviewCart.overviewEntryCart(title: incomeItem.title,date: incomeItem.selectedDate,payment: incomeItem.payment,type: incomeItem.type);
                             },
                           ),
                       ),
 
-        
+
                     ],
                   ),
                 ),

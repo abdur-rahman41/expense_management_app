@@ -21,7 +21,7 @@ class AddIncomeExpenseView extends GetView<AddIncomeExpenseController>{
         backgroundColor: Colors.white,
         title: Text('Add',style: TextStyle(fontWeight: FontWeight.w600,fontSize: 18),),
         leading: CommonBackButton.backButton(onTap: (){
-          Get.back();
+          Get.back(result: 'back');
         }),
       ),
        body: SingleChildScrollView(
@@ -69,9 +69,13 @@ class AddIncomeExpenseView extends GetView<AddIncomeExpenseController>{
                     // ),
                     Expanded(
                       child: GestureDetector(
-                        onTap: (){
-                          controller.selectedIndex.value=1;
-                          Get.toNamed(Routes.ADD_INCOME);
+                        onTap: () async {
+                          controller.selectedIndex.value=0;
+                          var result = await  Get.toNamed(Routes.ADD_INCOME);
+                          if(result =='back')
+                            {
+                              controller.fetchEntries();
+                            }
                         },
                         child: Container(
                           height: 70,
@@ -79,26 +83,63 @@ class AddIncomeExpenseView extends GetView<AddIncomeExpenseController>{
                           padding: EdgeInsets.symmetric(horizontal: 12,vertical: 10),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            color :controller.selectedIndex.value ==1 ? Color(0xff204AEF) : Colors.white,
+                            color :controller.selectedIndex.value ==0 ? Color(0xff204AEF) : Colors.white,
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Image.asset('assets/images/overview.png',height: 25,width: 25,),
+                              // Image.asset('assets/images/overview.png',height: 25,width: 25,),
+                              Icon(Icons.account_balance_wallet,size: 25,color: controller.selectedIndex.value == 0 ? Colors.white : Colors.black,),
                               SizedBox(height: 4,),
-                              Text('Add Income',style: TextStyle(fontSize: 10,color: controller.selectedIndex.value == 1 ? Colors.white : Colors.black),)
+                              Text('Add Income',style: TextStyle(fontSize: 10,color: controller.selectedIndex.value == 0 ? Colors.white : Colors.black),)
 
                             ],
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(width: 16,),
+                    SizedBox(width: 14,),
                     Expanded(child: GestureDetector(
-                      onTap: (){
+                      onTap: () async {
+                        controller.selectedIndex.value=1;
+                       var result = await Get.toNamed(Routes.ADD_EXPENSE);
+                       print("outcome : ${result}");
+                        if(result =='back')
+                        {
+                          controller.fetchEntries();
+                        }
+                      },
+                      child: Container(
+                        height: 70,
+                        // width: 120,
+                        padding: EdgeInsets.symmetric(horizontal: 12,vertical: 10),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color :controller.selectedIndex.value ==1 ? Color(0xff204AEF) : Colors.white,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Image.asset('assets/images/overview.png',height: 25,width: 25,),
+                            Icon(Icons.account_balance_wallet,size: 25,color: controller.selectedIndex.value == 1 ? Colors.white : Colors.black,),
+                            SizedBox(height: 4,),
+                            Text('Add Expense',style: TextStyle(fontSize: 10,color: controller.selectedIndex.value == 1 ? Colors.white : Colors.black),)
+
+                          ],
+                        ),
+                      ),
+                    ) ),
+                    SizedBox(width: 14,),
+                    Expanded(child: GestureDetector(
+                      onTap: () async {
                         controller.selectedIndex.value=2;
-                        Get.toNamed(Routes.ADD_EXPENSE);
+                        var result = await Get.toNamed(Routes.ADD_BUDGET);
+                        if(result =='back')
+                        {
+                          controller.fetchEntries();
+                        }
                       },
                       child: Container(
                         height: 70,
@@ -112,14 +153,16 @@ class AddIncomeExpenseView extends GetView<AddIncomeExpenseController>{
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Image.asset('assets/images/overview.png',height: 25,width: 25,),
+                            // Image.asset('assets/images/overview.png',height: 25,width: 25,),
+                            Icon(Icons.account_balance_wallet,size: 25,color: controller.selectedIndex.value == 2 ? Colors.white : Colors.black,),
                             SizedBox(height: 4,),
-                            Text('Add Expense',style: TextStyle(fontSize: 10,color: controller.selectedIndex.value == 2 ? Colors.white : Colors.black),)
+                            Text('Add Budget',style: TextStyle(fontSize: 10,color: controller.selectedIndex.value == 2 ? Colors.white : Colors.black),)
 
                           ],
                         ),
                       ),
-                    ) )
+                    ) ),
+
 
          
                   ],
@@ -160,14 +203,28 @@ class AddIncomeExpenseView extends GetView<AddIncomeExpenseController>{
                     ],
                   ),
                   SizedBox(height: 24,),
-                  ListView.builder(
-                    itemCount: 30,
+
+                  Obx(()=>
+                  controller.transactionList.isEmpty ? Container(child: Center(child: Text("No data found"),)) : ListView.builder(
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    itemCount:controller.transactionList.length,
                     itemBuilder: (context, index) {
-                      return OverviewCart.overviewEntryCart();
+                      var transactionItem = controller.transactionList[index];
+
+                      return OverviewCart.overviewEntryCart(title: transactionItem.title,date: transactionItem.selectedDate,payment: transactionItem.payment,type:transactionItem.type );
                     },
                   ),
+                  ),
+                  // ListView.builder(
+                  //   itemCount: 30,
+                  //   physics: NeverScrollableScrollPhysics(),
+                  //   shrinkWrap: true,
+                  //   itemBuilder: (context, index) {
+                  //     return OverviewCart.overviewEntryCart();
+                  //   },
+                  // ),
                 ],
               ),
             ),

@@ -22,7 +22,7 @@ class AddGoalView extends GetView<AddGoalController>{
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text('Add Goal',style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600),),
-        leading: CommonBackButton.backButton(onTap: (){Get.back();}
+        leading: CommonBackButton.backButton(onTap: (){Get.back(result: 'back');}
         ),
       ),
       body: Container(
@@ -36,11 +36,12 @@ class AddGoalView extends GetView<AddGoalController>{
                   children: [
                     Text('Goal Title',style: TextStyle(fontSize: 12,color: Color(0xffB9BDC1)),),
                     SizedBox(height: 4,),
-                    CommonInputField.inputField(controller: controller.goalTitleController, hint: 'Goal '),
+                    Obx(()=>  CommonInputField.inputField(controller: controller.goalTitleController, hint: 'Goal ',focusNode: controller.goalTitle,focusBorder: controller.goalFieldFocusBorder.value),),
                     SizedBox(height: 16,),
                     Text('Amount',style: TextStyle(fontSize: 12,color: Color(0xffB9BDC1)),),
                     SizedBox(height: 4,),
-                    CommonInputField.inputField(controller: controller.amountController, hint: 'amount ',suffixIcon: Icon(Icons.attach_money_outlined),),
+                    Obx(()=> CommonInputField.inputField(controller: controller.amountController, hint: 'amount ',suffixIcon: Icon(Icons.attach_money_outlined,size: 18,),focusNode: controller.amountFocus,focusBorder: controller.amountFieldFocusBorder.value),),
+
                     SizedBox(height: 16,),
                     Text('Contribution Type',style: TextStyle(fontSize: 12,color: Color(0xffB9BDC1)),),
                     SizedBox(height: 4,),
@@ -128,7 +129,8 @@ class AddGoalView extends GetView<AddGoalController>{
                           suffixIcon: Icon(Icons.calendar_month),
                         ),
                         onTap: () async {
-                          DateTime? pickedDate =  (await openCalendarBottomSheet())!;
+                          // DateTime? pickedDate =  (await openCalendarBottomSheet())!;
+                          DateTime? pickedDate =  (await openCalendar())!;
                             if (pickedDate != null) {
 
                               controller.selectedDate = pickedDate;
@@ -144,7 +146,9 @@ class AddGoalView extends GetView<AddGoalController>{
                   ],
                 ),
               ),
-              CommonElevatedButton.btn(onPressed: (){}, text: "ADD GOAL",btnColor: Color(0xff264DF0))
+              CommonElevatedButton.btn(onPressed: (){
+                controller.submitGoalDeatils();
+              }, text: "ADD GOAL",btnColor: Color(0xff264DF0))
 
 
             ],
@@ -157,38 +161,81 @@ class AddGoalView extends GetView<AddGoalController>{
 
 
 
-Future<DateTime?> openCalendarBottomSheet() async {
+// Future<DateTime?> openCalendarBottomSheet() async {
+//   DateTime selectedDate = DateTime.now();
+//
+//   var pickedDate = await Get.bottomSheet<DateTime>(
+//     Container(
+//       padding: const EdgeInsets.all(16),
+//       // margin: EdgeInsets.only(bottom: 300,top: 300),
+//       height: MediaQuery.of(Get.context!).size.height * 0.65,
+//
+//       width: 350,
+//       decoration: const BoxDecoration(
+//         color: Colors.transparent,
+//         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+//       ),
+//       child: Column(
+//         children: [
+//
+//
+//          ShowCalendar.calendar(
+//               height: 250,
+//              currentDate: selectedDate,
+//              onDateSelected: (date ) {
+//                 selectedDate = date;
+//                 print("Selected datee ${selectedDate}");
+//              },weekFormat: false),
+//
+//           const SizedBox(height: 20),
+//
+//         ],
+//       ),
+//     ),
+//     isScrollControlled: true,
+//   );
+//
+//   return selectedDate;
+// }
+
+
+
+
+openCalendar() async {
   DateTime selectedDate = DateTime.now();
-
-  var pickedDate = await Get.bottomSheet<DateTime>(
-    Container(
-      padding: const EdgeInsets.all(16),
-      // margin: EdgeInsets.only(bottom: 300,top: 300),
-      height: MediaQuery.of(Get.context!).size.height * 0.65,
-      width: 350,
-      decoration: const BoxDecoration(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Column(
-        children: [
-
-
-         ShowCalendar.calendar(
-              height: 250,
-             currentDate: selectedDate,
-             onDateSelected: (date ) {
-                selectedDate = date;
-                print("Selected datee ${selectedDate}");
-             },weekFormat: false),
-
-          const SizedBox(height: 20),
-
-        ],
+  await Get.dialog(
+    Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: Colors.white,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        height: 320,
+        width: 300,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "Select Date",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Expanded(
+              child: ShowCalendar.calendar(
+                height: 250,
+                currentDate: selectedDate,
+                onDateSelected: (date) {
+                  selectedDate = date;
+                  print("Selected date: $selectedDate");
+                  Get.back(); // close dialog after selecting
+                },
+                weekFormat: false,
+              ),
+            ),
+          ],
+        ),
       ),
     ),
-    isScrollControlled: true,
   );
-
   return selectedDate;
+
 }

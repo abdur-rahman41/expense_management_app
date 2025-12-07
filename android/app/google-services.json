@@ -12,7 +12,28 @@
           "package_name": "com.example.expense_management_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "765790487038-3n8a519slkf8bu0uadc0l7qdul28j2fb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.expense_management_app",
+            "certificate_hash": "948694062df883aefa745bd36a4190051cbb0a9f"
+          }
+        },
+        {
+          "client_id": "765790487038-r29nhmihe4insilfqob9bj0j8icprq3f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.expense_management_app",
+            "certificate_hash": "042015119dfe78336203d5aae545ce4957441638"
+          }
+        },
+        {
+          "client_id": "765790487038-248mp0k81qm63tls5e3h09l9ghp6soa7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCoOK0rNojY8ioEHCTquACVU6T8pyvlD_4"
@@ -20,7 +41,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "765790487038-248mp0k81qm63tls5e3h09l9ghp6soa7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "765790487038-quv3s5611qf7b6jg2bsp8p780sojsb5m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.expenseManagementApp"
+              }
+            }
+          ]
         }
       }
     }

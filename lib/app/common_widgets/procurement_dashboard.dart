@@ -8,8 +8,8 @@ class ProcurementCard{
 
       Container(
 
-        width: 200,
-        // height: 120,
+         // width: 200,
+         // height: 110,
         padding: EdgeInsets.symmetric(horizontal: 14,vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),

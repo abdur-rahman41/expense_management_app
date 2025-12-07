@@ -3,7 +3,7 @@ import 'package:flutter_calendar_carousel/flutter_calendar_carousel.dart';
 import 'package:intl/intl.dart';
 
 class ShowCalendar{
-  static calendar({required DateTime currentDate,required Function(DateTime) onDateSelected, bool? weekFormat, required double height})=>
+  static calendar({required DateTime currentDate,required Function(DateTime) onDateSelected, bool? weekFormat,  double? height,  DateTime? selectedDate})=>
       Container(
         height: height,
         margin: EdgeInsets.all(18),
@@ -27,14 +27,15 @@ class ShowCalendar{
           onDayPressed: (date, events) {
             onDateSelected(date);
           },
-          selectedDateTime: currentDate,
+          selectedDateTime: selectedDate ?? currentDate,
           todayButtonColor: Colors.transparent,
           selectedDayButtonColor: Color(0xff2850F1),
-          selectedDayBorderColor: Colors.transparent,
+          selectedDayBorderColor: Color(0xff2850F1),
           // selectedDayBorderRadius: BorderRadius.circular(8),
           daysBorderRadius:BorderRadius.circular(6) ,
           weekFormat: weekFormat ?? true ,
           isScrollable: false,
+          // dayButtonColor: Colors.lightGreen,
 
           daysHaveCircularBorder: true, // disable default circle
 
@@ -66,7 +67,7 @@ class ShowCalendar{
 
               return Container(
                 decoration: BoxDecoration(
-                  // color: Colors.blue,
+                   // color: Colors.blue,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Center(

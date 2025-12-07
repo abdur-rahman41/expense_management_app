@@ -9,7 +9,7 @@ class CommonElevatedButton {
   static btn(
       {required Function() onPressed,
         required String text,
-        Color? btnColor}) =>
+        Color? btnColor ,Color? textColor}) =>
       GestureDetector(
         onTap: onPressed,
         child: Container(
@@ -21,7 +21,7 @@ class CommonElevatedButton {
               color: btnColor ?? AppColors.secondaryColor,
 
             ),
-            child: Text(text,style: TextStyle(color: Colors.white,fontWeight: FontWeight.w500),)
+            child: Text(text,style: TextStyle(color: textColor ?? Colors.white,fontWeight: FontWeight.w500),)
 
         ),
       );

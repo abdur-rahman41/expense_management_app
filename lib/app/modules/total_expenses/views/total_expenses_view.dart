@@ -5,6 +5,7 @@ import 'package:expense_management_app/app/common_widgets/calendar.dart';
 import 'package:expense_management_app/app/common_widgets/overview_cart.dart';
 import 'package:expense_management_app/app/modules/home/view_model/home_controller.dart';
 import 'package:expense_management_app/app/modules/notifications/view_model/notification_view_model.dart';
+import 'package:expense_management_app/app/modules/overview/view_model/overview_controller.dart';
 import 'package:expense_management_app/app/modules/savings/view_model/savings_controller.dart';
 import 'package:expense_management_app/app/modules/total_expenses/view_model/total_expenses_controller.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -16,15 +17,21 @@ import 'package:intl/intl.dart';
 import 'dart:math' as math;
 
 class TotalExpensesView extends GetView<TotalExpensesController>{
+
   @override
   Widget build(BuildContext context) {
+
     // TODO: implement build
     return DefaultTabController(length: 2, child: Scaffold(
       backgroundColor: Color(0xffF2F3F4),
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text('Total Expenses ',style: TextStyle(fontSize: 16,fontWeight: FontWeight.w600),),
-        leading: CommonBackButton.backButton(onTap: (){Get.back();}
+        leading: CommonBackButton.backButton(onTap: (){
+          Get.back();
+          Get.find<OverviewController>().fetchEntries();
+
+        }
         ),
       ),
 
@@ -35,40 +42,43 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
           child: Column(
             children: [
         
-              Container(
+              Obx(()=>Container(
                 padding: EdgeInsets.symmetric(horizontal: 14,),
                 child: ShowCalendar.calendar(
-                  height: 140,
-                  currentDate: controller.currentDate, onDateSelected: (date){
-                controller.selectedDate = date;
-              }),),
-        
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
-                decoration: BoxDecoration(
-                    color: Color(0xffEBEDF0),
-                    // borderRadius: BorderRadius.circular(12)
-                    shape: BoxShape.circle
-        
-                ),
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
-                  decoration: BoxDecoration(
-                      color: Color(0xffE5E7EA),
-                      shape: BoxShape.circle
-        
-                  ),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 35,vertical: 35),
+                    height: 140,
+                    currentDate: controller.selectedDate.value, onDateSelected: (date){
+                  controller.selectedDate.value = date;
+                  controller.fetchExpense(date);
+                }),),),
+              Obx(()=>
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
                     decoration: BoxDecoration(
-                      color: Color(0xff2850F1),
-                      shape: BoxShape.circle,
-                      // borderRadius: BorderRadius.circular(34)
+                        color: Color(0xffEBEDF0),
+                        // borderRadius: BorderRadius.circular(12)
+                        shape: BoxShape.circle
+
                     ),
-                    child: Text("\$16000",style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.w600),),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+                      decoration: BoxDecoration(
+                          color: Color(0xffE5E7EA),
+                          shape: BoxShape.circle
+
+                      ),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 35,vertical: 35),
+                        decoration: BoxDecoration(
+                          color: Color(0xff2850F1),
+                          shape: BoxShape.circle,
+                          // borderRadius: BorderRadius.circular(34)
+                        ),
+                        child: Text("\$${controller.totalExpense.value}",style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.w600),),
+                      ),
+                    ),
                   ),
-                ),
               ),
+
               SizedBox(height: 16,),
               Text("You  have spend total",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 12),),
               Text("60% of your budget",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 12),),
@@ -84,140 +94,6 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
 
-
-                    //
-                    // TabBar(
-                    //   tabs: [
-                    //     Tab( text: "Spends"),
-                    //     Tab( text: "Categories"),
-                    //
-                    //   ],
-                    //   indicatorColor:  Color(0xff2850F1),
-                    //   indicatorSize: TabBarIndicatorSize.tab,
-                    //   indicatorWeight: 4,
-                    //   indicatorPadding: EdgeInsets.symmetric(horizontal: 20),
-                    // ),
-                    // Container(
-                    //   height: 400,
-                    //   child: TabBarView(
-                    //       children: [
-                    //
-                    //         ListView.builder(
-                    //           padding: EdgeInsets.only(top: 16,left: 16,right: 16),
-                    //           itemCount: 10,
-                    //           physics: NeverScrollableScrollPhysics(),
-                    //           shrinkWrap: true,
-                    //           itemBuilder: (context, index) {
-                    //             return OverviewCart.overviewEntryCart();
-                    //           },
-                    //         ),
-                    //
-                    //         Container(
-                    //           height: 300,
-                    //           child: Column(
-                    //             children: [
-                    //
-                    //
-                    //                 Stack(
-                    //                   children: [
-                    //                     Container(
-                    //                       margin: EdgeInsets.symmetric(horizontal: 24,vertical: 12),
-                    //
-                    //                        height:200,
-                    //                       decoration: BoxDecoration(
-                    //                           color: Color(0xFFF5F6F7),
-                    //                         borderRadius: BorderRadius.circular(16)
-                    //
-                    //                       ),
-                    //                       child: PieChart(
-                    //
-                    //                         PieChartData(
-                    //                           startDegreeOffset: 180,
-                    //                           sectionsSpace: 0.2,
-                    //                           centerSpaceRadius: 70.0,
-                    //
-                    //                           sections: [
-                    //                             PieChartSectionData(
-                    //                               value: 10,
-                    //                               color: Color(0xFF224BF0),
-                    //                               showTitle: true,
-                    //                               radius: 25,
-                    //                               title: '60%'
-                    //
-                    //
-                    //                             ),
-                    //                             PieChartSectionData(
-                    //                               value: 6,
-                    //                               color: Color(0xFF68A4EC),
-                    //                               showTitle: true,
-                    //                               radius: 20,
-                    //                                 title: '10%'
-                    //                             ),
-                    //                             PieChartSectionData(
-                    //                               value: 14,
-                    //                               color: Color(0xFFA9CBF4),
-                    //                                showTitle: true,
-                    //                               radius: 22,
-                    //                               title: '30%'
-                    //                             ),
-                    //                             PieChartSectionData(
-                    //                               value: 30,
-                    //                               color: Colors.transparent,
-                    //                               showTitle: false,
-                    //                               radius: 42,
-                    //                             ),
-                    //                           ],
-                    //                         ),
-                    //                       ),
-                    //                     ),
-                    //                     Positioned(
-                    //                       top: 140,
-                    //                       left: 140,
-                    //                       child: Row(
-                    //                         mainAxisAlignment: MainAxisAlignment.center,
-                    //                         children: const [
-                    //                           _LegendItem(color: Color(0xFF224BF0), text: "Food"),
-                    //                           SizedBox(width: 20),
-                    //                           _LegendItem(color: Color(0xFF68A4EC), text: "Rent"),
-                    //                         ],
-                    //                       ),
-                    //                     ),
-                    //                     Positioned(
-                    //                         top: 160,
-                    //                         left: 140,
-                    //                         child: _LegendItem(color: Color(0xFFADD8E6), text: "Shopping")),
-                    //                     Positioned(
-                    //                         top: 90,
-                    //                         left: 190,
-                    //                         child:  Container(
-                    //                           padding: EdgeInsets.all(3),
-                    //                             decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                    //
-                    //                             child: Container(width: 16, height: 16, decoration: BoxDecoration(color: Color(0xFFDCDFE2), shape: BoxShape.circle)))),
-                    //
-                    //                   ],
-                    //                 ),
-                    //               SizedBox(height: 4,),
-                    //
-                    //               Container(
-                    //                 child: ListView.builder(
-                    //                   padding: EdgeInsets.only(top: 16,left: 16,right: 16),
-                    //                   itemCount: 3,
-                    //                   physics: NeverScrollableScrollPhysics(),
-                    //                   shrinkWrap: true,
-                    //                   itemBuilder: (context, index) {
-                    //                     return OverviewCart.overviewEntryCart();
-                    //                   },
-                    //                 ),
-                    //               ),
-                    //
-                    //           ],
-                    //         ),),
-                    //
-                    //
-                    //       ]),
-                    // )
-                    //
 
 
 
@@ -235,6 +111,7 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
                                   controller.selectedTab.value=0;
                                 },
                                 child: Container(
+                                  color: Colors.white,
                                   child: Column(
                                     children: [
                                       Text("Spends",style: TextStyle(color: controller.selectedTab.value == 0 ? Colors.black : Color(0xFF9CA1A7),fontWeight: FontWeight.w600),),
@@ -257,6 +134,7 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
                                   controller.selectedTab.value=1;
                                 },
                                 child: Container(
+                                  color: Colors.white,
                                   child: Column(
                                     children: [
                                       Text("Categories",style: TextStyle(color: controller.selectedTab.value == 1 ? Colors.black : Color(0xFF9CA1A7),fontWeight: FontWeight.w600)),
@@ -287,7 +165,11 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
 
 
                               controller.selectedTab.value == 1 ?
-                              Container(
+                              Obx((){
+                                var firstEntry = controller.categoryTotals.entries.elementAt(0);
+                                var secondEntry = controller.categoryTotals.entries.elementAt(1);
+                                var thirdEntry = controller.categoryTotals.entries.elementAt(2);
+                                return Container(
                                 child: Stack(
                                   children: [
                                     Container(
@@ -306,38 +188,39 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
                                           startDegreeOffset: 180,
                                           sectionsSpace: 0.2,
                                           centerSpaceRadius: 70.0,
+                                          sections: getPieSections(controller.categoryTotals,controller),
 
-                                          sections: [
-                                            PieChartSectionData(
-                                                value: 10,
-                                                color: Color(0xFF224BF0),
-                                                showTitle: true,
-                                                radius: 25,
-                                                title: '60%'
-
-
-                                            ),
-                                            PieChartSectionData(
-                                                value: 6,
-                                                color: Color(0xFF68A4EC),
-                                                showTitle: true,
-                                                radius: 20,
-                                                title: '10%'
-                                            ),
-                                            PieChartSectionData(
-                                                value: 14,
-                                                color: Color(0xFFA9CBF4),
-                                                showTitle: true,
-                                                radius: 22,
-                                                title: '30%'
-                                            ),
-                                            PieChartSectionData(
-                                              value: 30,
-                                              color: Colors.transparent,
-                                              showTitle: false,
-                                              radius: 42,
-                                            ),
-                                          ],
+                                          // sections: [
+                                          //   PieChartSectionData(
+                                          //       value: 10,
+                                          //       color: Color(0xFF224BF0),
+                                          //       showTitle: true,
+                                          //       radius: 25,
+                                          //       title: '60%'
+                                          //
+                                          //
+                                          //   ),
+                                          //   PieChartSectionData(
+                                          //       value: 6,
+                                          //       color: Color(0xFF68A4EC),
+                                          //       showTitle: true,
+                                          //       radius: 20,
+                                          //       title: '10%'
+                                          //   ),
+                                          //   PieChartSectionData(
+                                          //       value: 14,
+                                          //       color: Color(0xFFA9CBF4),
+                                          //       showTitle: true,
+                                          //       radius: 22,
+                                          //       title: '30%'
+                                          //   ),
+                                          //   PieChartSectionData(
+                                          //     value: 30,
+                                          //     color: Colors.transparent,
+                                          //     showTitle: false,
+                                          //     radius: 42,
+                                          //   ),
+                                          // ],
                                         ),
                                       ),
                                     ),
@@ -346,17 +229,29 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
                                       left: 140,
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
-                                        children: const [
-                                          _LegendItem(color: Color(0xFF224BF0), text: "Food"),
+                                        children:  [
+                                          _LegendItem(color: Color(0xFF224BF0), text: "${firstEntry.key}"),
                                           SizedBox(width: 20),
-                                          _LegendItem(color: Color(0xFF68A4EC), text: "Rent"),
+                                          _LegendItem(color: Color(0xFF68A4EC), text: "${secondEntry.key}"),
                                         ],
                                       ),
                                     ),
                                     Positioned(
-                                        top: 170,
-                                        left: 140,
-                                        child: _LegendItem(color: Color(0xFFADD8E6), text: "Shopping")),
+                                      top: 175,
+                                      left: 140,
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children:  [
+                                          _LegendItem(color: Color(0xFFADD8E6), text: "${thirdEntry.key}"),
+                                          SizedBox(width: 20),
+                                          _LegendItem(color: Colors.grey, text: "Others"),
+                                        ],
+                                      ),
+                                    ),
+                                    // Positioned(
+                                    //     top: 170,
+                                    //     left: 140,
+                                    //     child: _LegendItem(color: Color(0xFFADD8E6), text:"${thirdEntry.key}")),
                                     Positioned(
                                         top: 110,
                                         left: 180,
@@ -368,21 +263,24 @@ class TotalExpensesView extends GetView<TotalExpensesController>{
 
                                   ],
                                 ),
-                              ) : Container(),
+                              );}) : Container(),
 
                               SizedBox(height: 4,),
+                              Obx(()=>
+                              controller.totalExpenseList.isEmpty ? Container(child: Center(child: Text("No data found"),)) : ListView.builder(
+                                physics: NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                padding: EdgeInsets.only(top: 16,left: 16,right: 16),
+                                itemCount:controller.totalExpenseList.length,
+                                itemBuilder: (context, index) {
+                                  var transactionItem = controller.totalExpenseList[index];
 
-                              Container(
-                                child: ListView.builder(
-                                  padding: EdgeInsets.only(top: 16,left: 16,right: 16),
-                                  itemCount: 10,
-                                  physics: NeverScrollableScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemBuilder: (context, index) {
-                                    return OverviewCart.overviewEntryCart();
-                                  },
-                                ),
+                                  return OverviewCart.overviewEntryCart(title: transactionItem.expenseTitle,date: transactionItem.selectedDate,payment: transactionItem.payment,type:'Expense' );
+                                },
                               ),
+                              ),
+
+
 
                             ],
                           ),
@@ -430,4 +328,51 @@ class _LegendItem extends StatelessWidget {
       ],
     );
   }
+}
+
+
+List<PieChartSectionData> getPieSections(Map<String, double> data,TotalExpensesController controller) {
+  double total = 0;
+  for (var val in data.values) {
+    total += val;
+  }
+
+
+  List<PieChartSectionData> sections = [];
+   var firstEntry = controller.categoryTotals.entries.elementAt(0);
+   var secondEntry =controller.categoryTotals.entries.elementAt(1);
+   var thirdEntry = controller.categoryTotals.entries.elementAt(2);
+   Map<String, Color> categoryColors = {
+
+    "${firstEntry.key}": Color(0xFF68A4EC),
+    "${secondEntry.key}": Color(0xFFA9CBF4),
+    "${thirdEntry.key}": Color(0xFF224BF0),
+  };
+
+
+
+  data.forEach((category, amount) {
+    double percentage = (amount / total) * 100;
+    sections.add(
+      PieChartSectionData(
+        value: amount,
+        color: categoryColors[category] ?? Colors.grey,
+        radius: 25,
+        title: '${percentage.toStringAsFixed(0)}%',
+        showTitle: true,
+      ),
+    );
+  });
+
+
+  sections.add(
+    PieChartSectionData(
+      value: total,
+      color: Colors.transparent,
+      showTitle: false,
+      radius: 42,
+    ),
+  );
+
+  return sections;
 }

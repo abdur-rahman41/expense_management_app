@@ -30,16 +30,36 @@ class YourGoalView extends GetView<YourGoalController>{
               children: [
                 Text('All Goals',style: TextStyle(fontSize: 12,fontWeight: FontWeight.w700),),
                 SizedBox(height: 20,),
-                ListView.builder(
-                  itemCount: 50,
-                  physics: NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return Obx(() => SavingsCart.savingsCart(
-                      height: controller.height.value,
-                    ));
-                  },
+                Obx(()=>
+                    ListView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: controller.totalGoalList.length,
+                      itemBuilder: (context, index) {
+                        var savings = controller.totalGoalList[index];
+                        print("Saving amt : ${savings.savingsAmount}");
+                        return SavingsCart.savingsCart(
+
+                            title:savings.title??'bike',
+                            targetAmt: savings.targetAmount??'600',
+                            savingAmt: savings.savingsAmount??'00'
+                        );
+                      },
+                    ),
                 ),
+                // ListView.builder(
+                //   itemCount: 50,
+                //   physics: NeverScrollableScrollPhysics(),
+                //   shrinkWrap: true,
+                //   itemBuilder: (context, index) {
+                //     return Obx(() => SavingsCart.savingsCart(
+                //
+                //       title: 'New Bike',
+                //       targetAmt: '600',
+                //       savingAmt: '300'
+                //     ));
+                //   },
+                // ),
 
               ],
           ),

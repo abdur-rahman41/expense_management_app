@@ -25,7 +25,7 @@ class AddIncomeView extends GetView<AddIncomeController>{
         backgroundColor: Colors.white,
         title: Text('Add Income',style: TextStyle(fontWeight: FontWeight.w600,fontSize: 18),),
         leading: CommonBackButton.backButton(onTap: (){
-          Get.back();
+          Get.back(result: 'back');
         }),
       ),
       body: Container(
@@ -53,16 +53,81 @@ class AddIncomeView extends GetView<AddIncomeController>{
                 Obx(()=>
                     CommonInputField.inputField(controller: controller.amount, hint: 'Enter amount',suffixIcon: Icon(Icons.attach_money,color: Colors.grey,size: 18,),focusNode: controller.amountFocus,focusBorder: controller.amountFieldFocusBorder.value),
                 ),
-              
                 SizedBox(height: 24,),
+                Text('Payment',style: TextStyle(color: Color(0xFFAFB3B8))),
+                SizedBox(height: 4,),
+                Container(
+
+                  padding: EdgeInsets.symmetric(horizontal: 2),
+                  height: 45,
+                  child: Obx(()=>
+                      DropdownButtonFormField<String>(
+                        hint: Text('Payment options',style: TextStyle(fontSize: 12),),
+                        value: controller.selectedPayment?.value,
+                        decoration: InputDecoration(
+
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide(color: Colors.grey), // border when not focused
+                          ),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide(color: Colors.grey, width: 0), // border when focused
+                          ),
+
+                        ),
+                        icon: Icon(Icons.arrow_drop_down),
+                        style: TextStyle(color: Colors.black, fontSize: 16),
+                        isExpanded: true,
+
+                        // Dropdown items
+                        items: controller.items.map((String item) {
+                          return DropdownMenuItem<String>(
+                            value: item,
+                            child:Column(
+                              // mainAxisAlignment: MainAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              // crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(item,style: TextStyle(fontSize: 12),),
+                                    // controller.selectedValue != null ? Icon(Icons.check_circle) : Container()
+
+                                  ],
+
+                                ),
+
+                                // Divider(thickness: 1,),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+
+                        // When item is selected
+                        onChanged: (String? newValue) {
+                          controller.selectedPayment?.value = newValue!;
+                        },
+                      )
+                  ),
+                ),
+
+
+                SizedBox(height: 24,),
+
                 Text('Income Category',style: TextStyle(color: Color(0xFFAFB3B8)),),
                 SizedBox(height: 12,),
                 Obx(()=>
                     Row(
                       children: [
                         GestureDetector(
-                          onTap: (){
+                          onTap: () async {
                             controller.selectedIndex.value=0;
+                           controller.selectedCategory?.value = (await showInputPopup())!;
+
                           },
                           child: DottedBorder(
                             options: RoundedRectDottedBorderOptions(
@@ -87,6 +152,7 @@ class AddIncomeView extends GetView<AddIncomeController>{
                         GestureDetector(
                           onTap: (){
                             controller.selectedIndex.value =1;
+                            controller.selectedCategory!.value='Salary';
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(horizontal: 16,vertical: 16),
@@ -98,9 +164,11 @@ class AddIncomeView extends GetView<AddIncomeController>{
                           ),
                         ),
                         SizedBox(width: 16,),
+
                         GestureDetector(
                           onTap: (){
                             controller.selectedIndex.value = 2;
+                            controller.selectedCategory!.value ='Rewards';
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(horizontal: 18,vertical: 16),
@@ -111,9 +179,45 @@ class AddIncomeView extends GetView<AddIncomeController>{
                             child: Text('Rewards',style: TextStyle( color: controller.selectedIndex.value == 2 ? Colors.white : Colors.black,fontSize: 12),),
                           ),
                         ),
+                        SizedBox(width: 16,),
+                        controller.selectedCategory.isEmpty  || controller.selectedCategory == 'Salary' || controller.selectedCategory == 'Rewards' ? Container() : GestureDetector(
+                          onTap: (){
+                            // controller.selectedIndex.value = 2;
+                            // controller.selectedCategory='Rewards';
+                            print('Selected ${controller.selectedCategory.isEmpty}');
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(horizontal: 18,vertical: 16),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                color:  controller.selectedCategory != '' || controller.selectedCategory != 'Salary' || controller.selectedCategory != 'Rewards' ?  Color(0xff264DF0) : Colors.white
+                            ),
+                            child: Text(controller.selectedCategory.value,style: TextStyle( color:   controller.selectedCategory != '' || controller.selectedCategory != 'Salary' || controller.selectedCategory != 'Rewards' ? Colors.white : Colors.black,fontSize: 12),),
+                          ),
+                        ) ,
               
                       ],
                     ),
+                ),
+
+                SizedBox(height: 12,),
+                Obx(()=>
+                    Container(
+                      alignment: Alignment.centerLeft,
+
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+
+                        children: [
+                          Checkbox(value:controller.isMonthSalary.value,
+                              activeColor: Color(0xff264DF0),
+                              onChanged: (bool? value){
+                            controller.isMonthSalary.value =value!;
+                            print(controller.isMonthSalary.value);
+                          }),
+                          Text('Monthly Salary',style: TextStyle(color: Colors.grey),),
+                        ],
+                      ),),
                 ),
                 
               ],
@@ -143,5 +247,45 @@ class AddIncomeView extends GetView<AddIncomeController>{
       ),
     );
   }
+
+}
+
+
+
+Future<String?> showInputPopup()async {
+  final TextEditingController textController = TextEditingController();
+
+    return await Get.defaultDialog<String>(
+    title: "Add Category",
+    titleStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    content: Column(
+      children: [
+        Container(
+          height: 60,
+          child: TextFormField(
+            controller: textController,
+            decoration: InputDecoration(
+              hintText: 'Type category',
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        CommonElevatedButton.btn(onPressed: (){
+          final text = textController.text.trim();
+              if (text.isNotEmpty) {
+                Get.back(result: text); // return text and close popup
+              } else {
+                Get.snackbar('Error', 'Please enter some text');
+              }
+        }, text:'SUBMIT',btnColor: Color(0xff264DF0)),
+
+      ],
+    ),
+    radius: 12,
+  );
+
 
 }

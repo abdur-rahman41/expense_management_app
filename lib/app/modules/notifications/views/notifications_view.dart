@@ -18,6 +18,7 @@ class NotificationsView extends GetView<NotificationsController>{
           backgroundColor: Colors.white,
           title: Text('Notifications',style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600),),
 
+
         ),
       body: SingleChildScrollView(
         child: Container(

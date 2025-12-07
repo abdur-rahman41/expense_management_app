@@ -5,6 +5,7 @@ class ExpenseModel {
   final String? selectedDate;
   final String? expenseTitle;
   final String? amount;
+  final String? payment;
   final String? expenseCategory;
   
 
@@ -13,6 +14,7 @@ class ExpenseModel {
     required this.selectedDate,
     required this.expenseTitle,
     required this.amount,
+    required  this.payment,
     required this.expenseCategory,
 
   });
@@ -24,6 +26,7 @@ class ExpenseModel {
       'selectedDate': selectedDate,
       'title': expenseTitle,
       'amount': amount,
+      'payment':payment,
       'expenseCategory': expenseCategory,
     };
   }
@@ -34,7 +37,8 @@ class ExpenseModel {
       selectedDate: json['selectedDate'],
       expenseTitle: json['title'],
       amount: json['amount'],
-      expenseCategory:json['expenseCategory'], 
+      expenseCategory:json['expenseCategory'],
+      payment:json['payment'],
     );
   }
 }
